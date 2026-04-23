@@ -96,8 +96,7 @@ class SQLAlchemy:
         Only tables that do not already exist are created. Existing tables are
         not modified.
         """
-        kwargs.setdefault("bind", self.engine)
-        self.registry.metadata.create_all(**kwargs)
+        pass
 
     def drop_all(self, **kwargs) -> None:
         """Drop all the database tables.
@@ -105,11 +104,10 @@ class SQLAlchemy:
         Note that this is a destructive operation; data stored in the
         database will be deleted when this method is called.
         """
-        kwargs.setdefault("bind", self.engine)
-        self.registry.metadata.drop_all(**kwargs)
+        pass
 
     def test_transaction(self, savepoint: bool = False) -> "TestTransaction":
-        return TestTransaction(self, savepoint=savepoint)
+        pass
 
     def _make_url(
         self,
@@ -121,24 +119,7 @@ class SQLAlchemy:
         port: "str | int | None" = None,
         name: "str | None" = None,
     ) -> str:
-        url_parts = [f"{dialect}://"]
-        if user:
-            url_parts.append(user)
-            if password:
-                url_parts.append(f":{password}")
-            url_parts.append("@")
-
-        if not host and not dialect.startswith("sqlite"):
-            host = "127.0.0.1"
-
-        if host:
-            url_parts.append(f"{host}")
-            if port:
-                url_parts.append(f":{port}")
-
-        if name:
-            url_parts.append(f"/{name}")
-        return "".join(url_parts)
+        pass
 
     def __repr__(self) -> str:
         return f"<SQLAlchemy('{self.url}')>"
@@ -164,13 +145,10 @@ class TestTransaction:
 
             @sa_listens_for(target=self.session, identifier="after_transaction_end")
             def end_savepoint(session, transaction):
-                if not self.nested.is_active:
-                    self.nested = self.connection.begin_nested()
+                pass
 
     def close(self) -> None:
-        self.session.close()
-        self.trans.rollback()
-        self.connection.close()
+        pass
 
     def __enter__(self) -> "TestTransaction":  # pragma: no cover
         return self
